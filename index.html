@@ -24,98 +24,69 @@
 html,body{background:var(--bg);color:var(--tx);font:400 16px/1.45 Rubik,system-ui,sans-serif}
 body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 60% at 50% -10%,#3B1D3A 0,transparent 60%),radial-gradient(80% 50% at 100% 100%,#122B2A 0,transparent 60%),var(--bg)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.app{max-width:480px;margin:0 auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+.app{max-width:460px;margin:0 auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
 header img{width:36px;height:36px;border-radius:10px}
 header b{font:900 20px Rubik;letter-spacing:-.3px}
 header .sp{flex:1}
 .pill{font:700 12px 'JetBrains Mono',monospace;background:var(--pn);border:1px solid var(--ln);padding:5px 10px;border-radius:99px;color:var(--ye)}
-.mode{display:grid;grid-template-columns:1fr 1fr;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:4px;margin-bottom:14px}
-.mode button{padding:9px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mu);transition:.2s}
-.mode button.on{background:var(--tx);color:var(--bg)}
-/* kaset */
-.cas{position:relative;aspect-ratio:16/10;border-radius:18px;background:linear-gradient(160deg,#2E2440,#1F1829);border:2px solid var(--ln);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);padding:5%;overflow:hidden}
-.cas{container-type:inline-size}
-.lbl{background:var(--cr);color:#2A1F33;border-radius:10px;height:100%;padding:3.5% 5%;position:relative;background-image:linear-gradient(var(--co) 0 0),linear-gradient(var(--ye) 0 0);background-size:100% 6%,100% 6%;background-position:0 18%,0 26%;background-repeat:no-repeat}
-.lbl .t{display:flex;justify-content:space-between;font:700 clamp(11px,3.2cqw,15px) 'JetBrains Mono',monospace;letter-spacing:.5px}
-.lbl .t i{font-style:normal;color:var(--co)}
-.lbl .st{position:absolute;left:5%;right:5%;top:33%;font:900 clamp(16px,6cqw,26px)/1.1 Rubik;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.win{position:absolute;left:14%;right:14%;bottom:9%;height:38%;background:#1B1424;border-radius:99px;border:2px solid #3B3049;display:flex;align-items:center;justify-content:space-between;padding:0 4%}
-.tape{position:absolute;left:25%;right:25%;top:50%;height:30%;transform:translateY(-50%);background:linear-gradient(90deg,#4B2F28,#6B4436 50%,#4B2F28);border-radius:4px;opacity:.85}
-.reel{position:relative;width:28%;aspect-ratio:1;z-index:1}
+/* kaset: yalnızca görsel */
+.cas{container-type:inline-size;pointer-events:none;user-select:none;border-radius:18px;background:linear-gradient(160deg,#2E2440,#1F1829);border:2px solid var(--ln);box-shadow:0 14px 30px rgba(0,0,0,.4);padding:12px}
+.lbl{background:var(--cr);border-radius:10px;padding:10px 12px 12px;background-image:linear-gradient(var(--co) 0 0),linear-gradient(var(--ye) 0 0);background-size:100% 7px,100% 7px;background-position:0 34px,0 44px;background-repeat:no-repeat}
+.lbl .t{display:flex;justify-content:space-between;align-items:center;font:700 12px 'JetBrains Mono',monospace;color:#2A1F33;letter-spacing:.5px;height:18px}
+.rdot{display:flex;align-items:center;gap:6px;color:#7A6B86}
+.rdot:before{content:"";width:9px;height:9px;border-radius:50%;background:#B9AABF}
+.cas.recg .rdot{color:var(--co)}.cas.recg .rdot:before{background:var(--co);box-shadow:0 0 10px var(--co);animation:blink 1s infinite}
+.cas.rev .rdot{color:#C2362C}.cas.rev .rdot:before{background:var(--co)}.cas.fwd .rdot{color:#1E8C70}.cas.fwd .rdot:before{background:var(--mi)}
+@keyframes blink{50%{opacity:.25}}
+.win{position:relative;margin:32px auto 0;width:78%;height:64px;background:#1B1424;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.tape{position:absolute;left:28%;right:28%;top:50%;height:30%;transform:translateY(-50%);background:linear-gradient(90deg,#4B2F28,#6B4436 50%,#4B2F28);border-radius:3px}
+.reel{position:relative;width:48px;height:48px;z-index:1}
 .reel svg{width:100%;height:100%;animation:spin 1.6s linear infinite;animation-play-state:paused}
 .cas.fwd .reel svg{animation-play-state:running}
 .cas.rev .reel svg{animation-play-state:running;animation-direction:reverse;animation-duration:.9s}
 .cas.recg .reel svg{animation-play-state:running;animation-duration:2.4s}
 @keyframes spin{to{transform:rotate(360deg)}}
-.rdot{font:700 clamp(10px,2.8cqw,13px) 'JetBrains Mono',monospace;color:var(--mu);display:flex;align-items:center;gap:6px}
-.rdot:before{content:"";width:9px;height:9px;border-radius:50%;background:#55465F}
-.cas.recg .rdot{color:var(--co)}.cas.recg .rdot:before{background:var(--co);box-shadow:0 0 12px var(--co);animation:blink 1s infinite}
-.cas.rev .rdot:before{background:var(--co)}.cas.fwd .rdot:before{background:var(--mi)}
-@keyframes blink{50%{opacity:.25}}
-/* adımlar */
-.steps{display:flex;gap:6px;margin:16px 0 10px}
-.steps span{flex:1;height:5px;border-radius:9px;background:var(--ln);transition:.3s}
-.steps span.on{background:var(--co)}.steps span.ok{background:var(--mi)}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:18px}
-h2{font:900 22px/1.15 Rubik;letter-spacing:-.3px}
-h2 small{display:block;font:700 12px 'JetBrains Mono',monospace;color:var(--co);letter-spacing:1px;margin-bottom:6px}
-.sub{color:var(--mu);margin-top:6px;font-size:15px}
-.wave{width:100%;height:88px;display:block;margin:14px 0 4px;border-radius:12px;background:#1A1423}
-.wave.tall{height:150px}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:16px;border-radius:16px;font:900 18px Rubik;background:var(--co);color:#fff;box-shadow:0 6px 0 #A9302A;transition:transform .1s,box-shadow .1s}
-.big:active{transform:translateY(4px);box-shadow:0 2px 0 #A9302A}
-.big.mint{background:var(--mi);color:#10251F;box-shadow:0 6px 0 #1E8C70}.big.mint:active{box-shadow:0 2px 0 #1E8C70}
-.big.ye{background:var(--ye);color:#2A1F00;box-shadow:0 6px 0 #B38F14}.big.ye:active{box-shadow:0 2px 0 #B38F14}
-.big[disabled]{opacity:.45;pointer-events:none}
-.recbtn{position:relative}
-.recbtn .ic{width:18px;height:18px;border-radius:50%;background:#fff}
-.recbtn.on{background:#fff;color:var(--co);box-shadow:0 6px 0 #C9BFC6}
-.recbtn.on .ic{border-radius:4px;background:var(--co)}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.sm{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 10px;border-radius:13px;background:#2C2239;border:1px solid var(--ln);font-weight:700;font-size:14px;white-space:nowrap}
-.sm.play{border-color:#5B3A4A}
-.row .sm.play{font-size:13px;padding:12px 6px}
+/* adımlar: bilgi amaçlı, tıklanmaz */
+.steps{display:flex;justify-content:space-between;gap:4px;margin:16px 2px 12px;pointer-events:none;user-select:none}
+.steps span{flex:1;text-align:center;font:700 11px 'JetBrains Mono',monospace;color:#6B5E7A;padding-top:9px;position:relative;letter-spacing:.3px}
+.steps span:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:9px;background:var(--ln);transition:.3s}
+.steps span.on{color:var(--tx)}.steps span.on:before{background:var(--co)}
+.steps span.ok{color:var(--mi)}.steps span.ok:before{background:var(--mi)}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:22px;padding:18px 18px 20px;text-align:center}
+#ttl{font:900 23px/1.2 Rubik;letter-spacing:-.3px}
+#sub{color:var(--mu);margin-top:6px;font-size:15px;min-height:44px}
+.wave{width:100%;height:96px;display:block;margin:12px 0 6px;border-radius:12px;background:#1A1423}
+.wave.tall{height:140px}
+/* tek ana düğme */
+.mainw{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+#main{--c:var(--co);--p:0;position:relative;width:128px;height:128px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.35),0 0 0 8px rgba(255,255,255,.04);transition:transform .12s,background .25s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#main:active{transform:scale(.95)}
+#main:after{content:"";position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0)}
+#main svg{width:52px;height:52px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#main.mint{--c:#2CC9A0}#main.ye{--c:#F2B92E}
+#main.recg{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 8px 0 rgba(0,0,0,.35),0 0 0 0 rgba(255,90,78,.55)}100%{box-shadow:0 8px 0 rgba(0,0,0,.35),0 0 0 26px rgba(255,90,78,0)}}
+#main.wait{opacity:.6}
+#mlab{margin-top:14px;font:900 21px Rubik}
+#mhint{font:500 12px 'JetBrains Mono',monospace;color:var(--mu);margin-top:3px;min-height:16px}
+.idea{margin-top:14px;font-size:14px;color:var(--mu)}
+.idea button{margin-left:4px;padding:5px 11px;border-radius:99px;background:#1A1423;border:1px dashed var(--ln);color:var(--ye);font-weight:700}
+.row{display:flex;gap:8px;margin-top:16px}
+.sm{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 6px;border-radius:13px;background:#2C2239;border:1px solid var(--ln);font-weight:700;font-size:13.5px;white-space:nowrap}
+.row .sm{font-size:13px;padding:12px 4px}
+#resPlay{margin:6px 0 4px}
 .sm.playing{background:var(--tx);color:var(--bg)}
-.sm:disabled{opacity:.4}
-.timer{font:700 13px 'JetBrains Mono',monospace;color:var(--mu);text-align:center;margin-top:8px;min-height:18px}
-.say{display:flex;gap:8px;margin-top:14px}
-.say input{flex:1;min-width:0;background:#1A1423;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;color:var(--tx);font:500 16px Rubik;outline:none}
-.say input:focus{border-color:var(--ye)}
-.say button{width:48px;border-radius:12px;background:#2C2239;border:1px solid var(--ln);font-size:20px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips button{padding:6px 11px;border-radius:99px;background:#1A1423;border:1px solid var(--ln);font-size:13px;color:var(--mu)}
-.chips button:hover{color:var(--tx);border-color:var(--ye)}
-.hand{text-align:center;padding:10px 0}
-.hand .e{font-size:56px;display:block;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
-.score{text-align:center;padding:6px 0 2px}
-.score .n{font:900 72px/1 Rubik;letter-spacing:-2px;background:linear-gradient(180deg,var(--ye),var(--co));-webkit-background-clip:text;background-clip:text;color:transparent}
-.score .n i{font-style:normal;font-size:32px}
-.score .l{font:700 12px 'JetBrains Mono',monospace;color:var(--mu);letter-spacing:1px}
-.score .m{font:700 18px Rubik;margin-top:6px}
-.meter{height:10px;border-radius:9px;background:#1A1423;overflow:hidden;margin:12px 0 2px}
-.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--co),var(--ye),var(--mi));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.reveal{margin-top:12px;padding:12px 14px;border-radius:14px;background:#1A1423;border:1px dashed var(--ln);text-align:center;font-size:15px}
-.reveal b{color:var(--ye)}
-.judge{margin-top:14px;text-align:center}
-.judge p{font-weight:700}
-.judge .row button{font-size:15px;padding:14px}
-.judge .ok{border-color:#2B7D66}.judge .no{border-color:#8A3A3A}
-.judge.done .row{display:none}
-.verdict{display:none;font:900 22px Rubik;margin-top:6px}
-.judge.done .verdict{display:block}
-.stats{display:flex;justify-content:space-around;margin-top:16px;text-align:center}
-.stats div{font:700 11px 'JetBrains Mono',monospace;color:var(--mu);letter-spacing:.5px}
-.stats b{display:block;font:900 22px Rubik;color:var(--tx)}
+.vid{width:100%;margin-top:10px;padding:13px;border-radius:14px;font:700 15px Rubik;background:linear-gradient(90deg,#FF5A4E,#FF8A3D);color:#fff}
 .how{margin-top:18px;color:var(--mu);font-size:14px}
 .how summary{cursor:pointer;font-weight:700;color:var(--tx)}
 .how ol{padding-left:20px;margin-top:8px}.how li{margin:4px 0}
 footer{margin-top:22px;display:grid;gap:10px;text-align:center;color:var(--mu);font-size:13px}
 footer a{color:var(--ye)}
 [hidden]{display:none!important}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:50;transition:.3s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:50;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-height:740px){.cas{padding:8px}.win{height:46px;margin-top:24px}.reel{width:34px;height:34px}.steps{margin:10px 2px 8px}.wave{height:70px}.wave.tall{height:104px}#main{width:104px;height:104px}#main svg{width:44px;height:44px}#sub{min-height:0}.card{padding:14px}}
 @media(prefers-reduced-motion:reduce){.reel svg{animation:none!important}}
 </style>
 </head>
@@ -123,19 +94,12 @@ footer a{color:var(--ye)}
 <style>#hgi{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#17121F;cursor:pointer;transition:opacity .6s}#hgi.out{opacity:0}#hgi .w{position:relative;height:1.2em;font:700 clamp(44px,14vw,84px)/1.2 'JetBrains Mono',monospace;color:#F7EFE6}#hgi .w span{position:absolute;top:0;width:1ch;text-align:center;transition:left .9s cubic-bezier(.6,0,.2,1),color .4s,transform .9s}#hgi .w.r span{color:#FF5A4E;transform:translateY(-6px) rotate(-8deg)}#hgi .s{position:absolute;bottom:22%;left:0;right:0;text-align:center;font:700 15px 'JetBrains Mono',monospace;color:#A99BB8;letter-spacing:2px;opacity:0;transition:opacity .6s}#hgi .s.on{opacity:1}#hgi .tp{position:absolute;top:24%;left:50%;transform:translateX(-50%);display:flex;gap:46px}#hgi .tp i{width:58px;height:58px;border-radius:50%;border:6px dashed #3EE0B5;animation:spin 1.2s linear infinite}#hgi.rv .tp i{border-color:#FF5A4E;animation-direction:reverse;animation-duration:.6s}@media(prefers-reduced-motion:reduce){#hgi{display:none!important}}</style>
 <div id="hgi" aria-hidden="true"><div class="tp"><i></i><i></i></div><div class="w" id="hgw"></div><div class="s" id="hgs">KAYDET · TERS ÇEVİR · TAKLİT ET</div></div>
 <script>(function(){var o=document.getElementById('hgi');if(!o)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){o.remove();return}var W='SÖYLE',w=document.getElementById('hgw'),n=W.length,d=0,t=[];w.style.width=n+'ch';var S=W.split('').map(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.left=i+'ch';w.appendChild(s);return s});function L(f,m){t.push(setTimeout(f,m))}function flip(r){o.classList.toggle('rv',r);w.classList.toggle('r',r);S.forEach(function(s,i){s.style.left=(r?n-1-i:i)+'ch'})}function x(){if(d)return;d=1;t.forEach(clearTimeout);o.classList.add('out');setTimeout(function(){o.remove()},600)}o.addEventListener('click',x);L(function(){flip(1)},700);L(function(){flip(0)},2000);L(function(){document.getElementById('hgs').classList.add('on')},2300);L(x,3700)})();</script>
-
 <div class="app">
   <header><img src="icon-192.png" alt=""><b>Tersten Söyle</b><span class="sp"></span><span class="pill">Gün 13</span></header>
 
-  <div class="mode" role="tablist" aria-label="Oyun modu">
-    <button class="on" data-mode="solo">🎙️ Tek başına</button>
-    <button data-mode="duo">👯 Arkadaşla</button>
-  </div>
-
-  <div class="cas" id="cas">
+  <div class="cas" id="cas" aria-hidden="true">
     <div class="lbl">
-      <div class="t"><span>TERSTEN·SÖYLE</span><span class="rdot" id="rdot">BEKLEMEDE</span></div>
-      <div class="st" id="lblTxt">Hazır mısın?</div>
+      <div class="t"><span>TERSTEN·SÖYLE</span><span class="rdot" id="rdot">HAZIR</span></div>
       <div class="win"><div class="tape"></div>
         <div class="reel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#5A3A30"/><circle cx="50" cy="50" r="30" fill="#F3E6D3"/><g fill="#1B1424"><rect x="46" y="22" width="8" height="14" rx="2"/><rect x="46" y="64" width="8" height="14" rx="2"/><rect x="22" y="46" width="14" height="8" rx="2"/><rect x="64" y="46" width="14" height="8" rx="2"/></g><circle cx="50" cy="50" r="7" fill="#1B1424"/></svg></div>
         <div class="reel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#5A3A30"/><circle cx="50" cy="50" r="30" fill="#F3E6D3"/><g fill="#1B1424"><rect x="46" y="22" width="8" height="14" rx="2"/><rect x="46" y="64" width="8" height="14" rx="2"/><rect x="22" y="46" width="14" height="8" rx="2"/><rect x="64" y="46" width="14" height="8" rx="2"/></g><circle cx="50" cy="50" r="7" fill="#1B1424"/></svg></div>
@@ -143,90 +107,35 @@ footer a{color:var(--ye)}
     </div>
   </div>
 
-  <div class="steps" id="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="steps" id="steps" aria-hidden="true"><span>1 KAYDET</span><span>2 DİNLE</span><span>3 TAKLİT</span><span>4 SONUÇ</span></div>
 
-  <!-- 1: orijinal kayıt -->
-  <section class="card" data-s="1">
-    <h2><small id="s1k">ADIM 1 / 4</small><span id="s1t">Bir şey söyle</span></h2>
-    <p class="sub" id="s1d">Kısa bir kelime ya da cümle söyle. 1-3 saniye en eğlencelisi.</p>
-    <div class="say"><input id="phrase" maxlength="40" placeholder="Ne söyleyeceksin? (isteğe bağlı)" autocomplete="off"><button id="dice" title="Rastgele öner" aria-label="Rastgele öner">🎲</button></div>
-    <div class="chips" id="chips"></div>
-    <canvas class="wave" id="w1"></canvas>
-    <button class="big recbtn" id="rec1"><span class="ic"></span><span>Kaydı başlat</span></button>
-    <div class="timer" id="t1"></div>
-  </section>
-
-  <!-- el değiştirme -->
-  <section class="card hand" data-s="hand" hidden>
-    <span class="e">🤝📱</span>
-    <h2>Telefonu arkadaşına ver</h2>
-    <p class="sub">Kaydın tersine döndü! Arkadaşın orijinali duymadan yalnızca <b>tersini</b> dinleyecek ve taklit edecek.</p>
-    <button class="big mint" id="handGo">Arkadaşım hazır →</button>
-  </section>
-
-  <!-- 2: tersini dinle -->
-  <section class="card" data-s="2" hidden>
-    <h2><small>ADIM 2 / 4</small>Tersini dinle</h2>
-    <p class="sub">Kayıt tersine döndü. İyice dinle, istediğin kadar tekrar çal. Sonra aynen böyle söylemeye çalışacaksın.</p>
-    <canvas class="wave" id="w2"></canvas>
-    <button class="big ye" data-play="rev">▶ Tersini dinle</button>
-    <div class="row">
-      <button class="sm play" data-play="orig" data-solo>▶ Orijinal</button>
-      <button class="sm" id="redo1">↺ Yeniden kaydet</button>
+  <main class="card">
+    <h1 id="ttl">Bir şey söyle</h1>
+    <p id="sub"></p>
+    <canvas class="wave" id="wave"></canvas>
+    <div class="row" id="resPlay" hidden><button class="sm" data-play="orig">▶ Orijinal</button><button class="sm" data-play="attRev">▶ Taklidin tersi</button><button class="sm" data-play="att">▶ Taklit</button></div>
+    <div class="mainw" id="mainw">
+      <button id="main" aria-label="Kaydet"><svg id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg id="stop" viewBox="0 0 24 24" hidden><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="#fff"/></svg></button>
+      <div id="mlab">Kaydet</div>
+      <div id="mhint"></div>
     </div>
-    <button class="big mint" id="toS3">Taklit etmeye hazırım →</button>
-  </section>
-
-  <!-- 3: taklit -->
-  <section class="card" data-s="3" hidden>
-    <h2><small>ADIM 3 / 4</small>Duyduğunu taklit et</h2>
-    <p class="sub">Tersten duyduğun sesi olabildiğince aynı tonda ve hızda söyle. Senin kaydın da tersine dönecek.</p>
-    <canvas class="wave" id="w3"></canvas>
-    <div class="row"><button class="sm play" data-play="rev">▶ Tersini bir daha dinle</button></div>
-    <button class="big recbtn" id="rec2"><span class="ic"></span><span>Taklidi kaydet</span></button>
-    <div class="timer" id="t2"></div>
-  </section>
-
-  <!-- 4: sonuç -->
-  <section class="card" data-s="4" hidden>
-    <h2><small>ADIM 4 / 4</small>Taklidin tersine döndü!</h2>
-    <p class="sub">Şimdi dinle: doğru söyledin mi?</p>
-    <canvas class="wave tall" id="w4"></canvas>
-    <button class="big ye" data-play="seq">▶ Orijinal + taklidin tersi</button>
-    <div class="row">
-      <button class="sm play" data-play="orig">▶ Orijinal</button>
-      <button class="sm play" data-play="attRev">▶ Taklidin tersi</button>
-      <button class="sm play" data-play="att">▶ Taklit</button>
+    <p class="idea" id="idea">Fikir lazım mı?<button id="dice" type="button"></button></p>
+    <div class="row" id="rowListen" hidden><button class="sm" data-play="rev">▶ Tersini tekrar dinle</button><button class="sm" id="redo">↺ Baştan kaydet</button></div>
+    <div id="rowRes" hidden>
+      <div class="row"><button class="sm" id="retry">↺ Taklidi tekrar dene</button></div>
+      <button class="vid" id="vid">🎬 Videosunu paylaş</button>
     </div>
-    <div class="score">
-      <div class="meter"><b id="meter"></b></div>
-      <div class="l">SES BENZERLİĞİ</div>
-      <div class="n" id="scoreN">0<i>%</i></div>
-      <div class="m" id="scoreM"></div>
-    </div>
-    <div class="reveal" id="reveal" hidden></div>
-    <div class="judge" id="judge">
-      <p id="jq">Kulağın ne diyor, doğru söyledin mi?</p>
-      <div class="row"><button class="sm ok" data-j="1">✅ Doğru söyledim</button><button class="sm no" data-j="0">❌ Olmadı</button></div>
-      <div class="verdict" id="verdict"></div>
-    </div>
-    <button class="big" id="vid">🎬 Videosunu paylaş</button>
-    <div class="row">
-      <button class="sm" id="retry">↺ Aynı sesi tekrar dene</button>
-      <button class="sm" id="again">✨ Yeni tur</button>
-    </div>
-    <div class="stats"><div><b id="stR">0</b>TUR</div><div><b id="stO">0</b>DOĞRU</div><div><b id="stS">0</b>SERİ</div><div><b id="stB">0</b>EN İYİ %</div></div>
-  </section>
+  </main>
 
   <details class="how">
     <summary>Nasıl oynanır?</summary>
     <ol>
-      <li>Bir kelime ya da cümle kaydet. Kayıt otomatik olarak tersine döner.</li>
-      <li>Tersini dinle. Kulağa uzaylı dili gibi gelecek.</li>
-      <li>Duyduğun o garip sesi aynen taklit edip kaydet.</li>
-      <li>Taklidin de tersine döner. İyi taklit ettiysen ilk söylediğin şey ortaya çıkar!</li>
+      <li>Büyük düğmeye bas ve bir şey söyle, bitince tekrar bas. (Basılı tutup bırakmak da olur.)</li>
+      <li>Kaydın tersine dönüp kendiliğinden çalar. Kulağa uzaylı dili gibi gelir.</li>
+      <li>Aynı düğmeye bas, duyduğun garip sesi aynen taklit et.</li>
+      <li>Taklidin de tersine döner. İyi taklit ettiysen ilk söylenen şey ortaya çıkar!</li>
     </ol>
-    <p style="margin-top:8px"><b>Arkadaşla modu:</b> Biri kaydeder, telefonu diğerine verir. O kişi orijinali duymadan yalnızca tersini taklit eder ve sonunda ne söylendiğini tahmin eder.</p>
+    <p style="margin-top:8px">Arkadaşlarınla oynayın: biri kaydetsin, diğeri orijinali duymadan tersini taklit etsin.</p>
     <p style="margin-top:8px">Sesin hiçbir yere gönderilmez, her şey telefonunda kalır.</p>
   </details>
 
@@ -238,184 +147,146 @@ footer a{color:var(--ye)}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="dsp.js?v=1"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PHRASES=['Karpuz','Pijama','Merhaba dünya','Ananas','Kırmızı balık','Çaydanlık','Bugün hava çok güzel','Seni seviyorum','Şemsiye','Patlıcan','Kedi miyav dedi','Hoş geldin','Lahmacun','Abrakadabra','Kaplumbağa','Teşekkür ederim','Uçan halı','Bilgisayar','Muz','Mercimek çorbası','Ayakkabı','Tavuk döner','Gel buraya','Ne yapıyorsun','Elma armut','Yarın görüşürüz','Süper kahraman','Mandalina','Balina','Çikolata'];
-const MAXS=8,KEY='tersten:v1';
-let AC=null,stream=null,rec=null,cur=null,mode='solo',step='1',judged=false,scoreVal=0;
-const S={orig:null,rev:null,att:null,attRev:null,sr:44100,phrase:''};
-const ST=Object.assign({r:0,o:0,s:0,b:0},JSON.parse(localStorage.getItem(KEY)||'{}'));
-const save=()=>localStorage.setItem(KEY,JSON.stringify(ST));
+const IDEAS=['Karpuz','Pijama','Merhaba dünya','Ananas','Kırmızı balık','Çaydanlık','Bugün hava çok güzel','Seni seviyorum','Şemsiye','Patlıcan','Kedi miyav dedi','Hoş geldin','Lahmacun','Abrakadabra','Kaplumbağa','Teşekkür ederim','Uçan halı','Bilgisayar','Mercimek çorbası','Tavuk döner','Gel buraya','Ne yapıyorsun','Yarın görüşürüz','Süper kahraman','Mandalina','Çikolata'];
+const MAXS=10;
+let AC=null,stream=null,rec=null,cur=null,st='idle',busy=false;
+const S={orig:null,rev:null,att:null,attRev:null,sr:48000};
 
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
-function deck(c,l,txt){const e=$('#cas');e.classList.remove('fwd','rev','recg');if(c)e.classList.add(c);$('#rdot').textContent=l||'BEKLEMEDE';if(txt)$('#lblTxt').textContent=txt}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
+function deck(c,l){const e=$('#cas');e.classList.remove('fwd','rev','recg');if(c)e.classList.add(c);$('#rdot').textContent=l||'HAZIR'}
 
-/* ---------- akış ---------- */
-const LBL={1:'Bir şey söyle',hand:'Sıra arkadaşında',2:'Tersini dinle',3:'Şimdi sen söyle',4:'Sonuç!'};
-function go(s){stopPlay();step=String(s);$$('section[data-s]').forEach(e=>e.hidden=e.dataset.s!==step);
-  const n={1:1,hand:1,2:2,3:3,4:4}[step];$$('#steps span').forEach((e,i)=>{e.className=i+1<n?'ok':i+1===n?'on':''});
-  deck(null,null,LBL[step]);
-  $$('[data-solo]').forEach(e=>e.hidden=mode!=='solo');
-  if(step==='1'){S.orig=S.rev=S.att=S.attRev=null;setRec('#rec1',false,'Kaydı başlat');$('#t1').textContent='';drawWave('#w1',[])}
-  if(step==='2')drawWave('#w2',[{b:S.rev,c:'#FF5A4E',t:'TERSİ'}]);
-  if(step==='3'){setRec('#rec2',false,'Taklidi kaydet');$('#t2').textContent='';drawWave('#w3',[{b:S.rev,c:'#FF5A4E',t:'TERSİ'}])}
-  if(step==='4')showResult();
-  window.scrollTo({top:0,behavior:'smooth'})}
-function setMode(m){if(rec)return;mode=m;$$('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
-  $('#s1t').textContent=m==='duo'?'1. oyuncu: bir şey söyle':'Bir şey söyle';
-  $('#s1d').textContent=m==='duo'?'Arkadaşın görmesin! Kısa bir kelime ya da cümle söyle; o yalnızca tersini duyacak.':'Kısa bir kelime ya da cümle söyle. 1-3 saniye en eğlencelisi.';
-  go(1)}
+/* ---------- durumlar: tek düğme her şeyi yapar ---------- */
+const UI={
+ idle:  {n:1,t:'Bir şey söyle',s:'Düğmeye bas ve konuş, bitince tekrar bas.',l:'Kaydet',c:''},
+ rec1:  {n:1,t:'Dinliyorum…',s:'Söyle, bitince düğmeye bas.',l:'Bitir',c:'recg'},
+ listen:{n:2,t:'Tersini dinle 👂',s:'Kaydın tersine döndü! Hazır olunca düğmeye bas ve duyduğunu aynen söyle.',l:'Taklit et',c:'mint'},
+ rec2:  {n:3,t:'Şimdi taklit et!',s:'Duyduğun garip sesi aynen söyle, bitince düğmeye bas.',l:'Bitir',c:'recg'},
+ result:{n:4,t:'Taklidin tersine döndü!',s:'İlk söylenene benziyor mu? Dinleyin, karar sizin 😄',l:'Yeni tur',c:'ye'}};
+function set(s){st=s;const u=UI[s],b=$('#main');
+ $('#ttl').textContent=u.t;$('#sub').textContent=u.s;$('#mlab').textContent=u.l;b.setAttribute('aria-label',u.l);
+ b.className=u.c;b.style.setProperty('--p',0);const r=s.startsWith('rec');$('#mic').hidden=r;$('#stop').hidden=!r;$('#mhint').textContent='';
+ $$('#steps span').forEach((e,i)=>e.className=i+1<u.n?'ok':i+1===u.n?'on':'');
+ $('#idea').hidden=s!=='idle';$('#rowListen').hidden=s!=='listen';$('#rowRes').hidden=$('#resPlay').hidden=s!=='result';$('#wave').classList.toggle('tall',s==='result');
+ if(!r)deck(null);redraw();requestAnimationFrame(()=>$('#mainw').scrollIntoView({block:'nearest',behavior:'smooth'}))}
 
-/* ---------- mikrofon ---------- */
+/* ---------- mikrofon: her kayıtta açılır, bitince kapanır ---------- */
 async function ensureAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')await AC.resume()}
-async function ensureMic(){await ensureAC();if(stream&&stream.getAudioTracks().some(t=>t.readyState==='live'))return;
-  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
-function setRec(sel,on,txt){const b=$(sel);b.classList.toggle('on',on);b.lastElementChild.textContent=txt}
+const WK="class C extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor('cap',C)";
 async function startRec(which){
-  try{await ensureMic()}catch(e){toast(location.protocol==='file:'?'Mikrofon için siteyi https üzerinden aç.':'Mikrofon izni gerekli 🎙️ Tarayıcı ayarlarından izin ver.');return}
-  stopPlay();
-  const src=AC.createMediaStreamSource(stream),sp=AC.createScriptProcessor(4096,1,1),mute=AC.createGain();mute.gain.value=0;
-  const r={which,src,sp,mute,chunks:[],n:0,live:new Float32Array(Math.round(AC.sampleRate*MAXS))};
-  sp.onaudioprocess=e=>{if(rec!==r)return;const d=e.inputBuffer.getChannelData(0);r.chunks.push(new Float32Array(d));if(r.n+d.length<=r.live.length)r.live.set(d,r.n);r.n+=d.length;
-    $(which===1?'#t1':'#t2').textContent=`● ${(r.n/AC.sampleRate).toFixed(1)} sn / ${MAXS} sn`;
-    drawWave(which===1?'#w1':'#w3',[{b:r.live.subarray(0,Math.min(r.n,r.live.length)),c:'#3EE0B5',t:'KAYIT',full:r.live.length}]);
-    if(r.n>=AC.sampleRate*MAXS)stopRec()};
-  src.connect(sp);sp.connect(mute);mute.connect(AC.destination);rec=r;
-  setRec(which===1?'#rec1':'#rec2',true,'Durdur');deck('recg','KAYIT',which===1?'Kaydediyor…':'Taklit ediliyor…');
-  if(navigator.vibrate)navigator.vibrate(30)}
-function stopRec(){if(!rec)return;const r=rec;rec=null;try{r.src.disconnect();r.sp.disconnect();r.mute.disconnect()}catch(e){}
-  let len=0;r.chunks.forEach(c=>len+=c.length);const a=new Float32Array(len);let o=0;r.chunks.forEach(c=>{a.set(c,o);o+=c.length});
-  const t=trim(a,AC.sampleRate),btn=r.which===1?'#rec1':'#rec2';
-  if(t.length<AC.sampleRate*.2){setRec(btn,false,r.which===1?'Kaydı başlat':'Taklidi kaydet');deck(null,null,LBL[step]);$(r.which===1?'#t1':'#t2').textContent='';toast('Sesini duyamadım 🤔 Telefona biraz daha yakın ve yüksek sesle dene.');return}
-  S.sr=AC.sampleRate;
-  if(r.which===1){S.orig=t;S.rev=reverse(t);S.phrase=$('#phrase').value.trim();go(mode==='duo'?'hand':2);if(mode==='solo')setTimeout(()=>play('rev'),350)}
-  else{S.att=t;S.attRev=reverse(t);go(4);setTimeout(()=>play('attRev'),500)}}
+ if(busy||rec)return;busy=true;$('#main').classList.add('wait');stopPlay();
+ try{
+  await ensureAC();
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+  if(AC.audioWorklet&&!AC._wk){try{await AC.audioWorklet.addModule(URL.createObjectURL(new Blob([WK],{type:'application/javascript'})));AC._wk=1}catch(e){AC._wk=-1}}
+ }catch(e){busy=false;$('#main').classList.remove('wait');stream=null;toast(window.isSecureContext===false?'Mikrofon için siteyi https ile aç.':'Mikrofon izni gerekli 🎙️ Tarayıcı ayarlarından izin ver.');return}
+ await ensureAC();
+ const src=AC.createMediaStreamSource(stream),mute=AC.createGain();mute.gain.value=0;
+ const r={which,chunks:[],n:0,src,mute,live:new Float32Array(Math.round(AC.sampleRate*MAXS))};
+ const onData=d=>{if(rec!==r)return;r.chunks.push(d);if(r.n+d.length<=r.live.length)r.live.set(d,r.n);r.n+=d.length;if(r.n>=AC.sampleRate*MAXS)stopRec()};
+ let node;
+ if(AC._wk===1){node=new AudioWorkletNode(AC,'cap');node.port.onmessage=e=>onData(e.data)}
+ else{node=AC.createScriptProcessor(4096,1,1);node.onaudioprocess=e=>onData(new Float32Array(e.inputBuffer.getChannelData(0)))}
+ src.connect(node);node.connect(mute);mute.connect(AC.destination);r.node=node;rec=r;r.t0=performance.now();
+ busy=false;set(which===1?'rec1':'rec2');deck('recg','● KAYIT');if(navigator.vibrate)navigator.vibrate(25);
+ (function loop(){if(rec!==r)return;const sec=r.n/AC.sampleRate;$('#mhint').textContent=sec.toFixed(1)+' sn';$('#main').style.setProperty('--p',sec/MAXS*100);
+  drawWave([{b:r.live.subarray(0,Math.min(r.n,r.live.length)),c:'#3EE0B5',t:'KAYIT',full:r.live.length/2.5}]);requestAnimationFrame(loop)})()}
+function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function stopRec(){if(!rec)return;const r=rec;rec=null;
+ try{r.node.port&&(r.node.port.onmessage=null);r.node.onaudioprocess=null;r.src.disconnect();r.node.disconnect();r.mute.disconnect()}catch(e){}
+ release();
+ let len=0;r.chunks.forEach(c=>len+=c.length);const a=new Float32Array(len);let o=0;r.chunks.forEach(c=>{a.set(c,o);o+=c.length});
+ const t=trim(a,AC.sampleRate);
+ if(t.length<AC.sampleRate*.2){set(r.which===1?'idle':'listen');toast('Sesini duyamadım 🤔 Biraz daha yüksek sesle, yakından dene.');return}
+ S.sr=AC.sampleRate;
+ if(r.which===1){S.orig=t;S.rev=reverse(t);S.att=S.attRev=null;set('listen');setTimeout(()=>{if(st==='listen')play('rev')},250)}
+ else{S.att=t;S.attRev=reverse(t);set('result');setTimeout(()=>{if(st==='result')play('attRev')},250)}}
 function trim(a,sr){const w=Math.round(sr*.01),n=Math.floor(a.length/w),r=new Float32Array(n);let mx=0;
-  const skip=Math.min(n,8);for(let i=0;i<n;i++){let s=0;for(let j=i*w;j<i*w+w;j++)s+=a[j]*a[j];r[i]=i<skip?0:Math.sqrt(s/w);if(r[i]>mx)mx=r[i]}
-  if(mx<.006)return new Float32Array(0);const th=Math.max(.004,mx*.07);let b=0,e=n-1;while(b<n&&r[b]<th)b++;while(e>b&&r[e]<th)e--;
-  b=Math.max(skip,b-6);e=Math.min(n-1,e+10);const o=a.slice(b*w,(e+1)*w);
-  let pk=0;for(const v of o)pk=Math.max(pk,Math.abs(v));const g=Math.min(.92/(pk||1),12),f=Math.round(sr*.008);
-  for(let i=0;i<o.length;i++){o[i]*=g;if(i<f)o[i]*=i/f;else if(i>o.length-f)o[i]*=(o.length-i)/f}return o}
+ const skip=Math.min(n,6);for(let i=0;i<n;i++){let s=0;for(let j=i*w;j<i*w+w;j++)s+=a[j]*a[j];r[i]=i<skip?0:Math.sqrt(s/w);if(r[i]>mx)mx=r[i]}
+ if(mx<.003)return new Float32Array(0);
+ const sorted=Array.from(r).sort((x,y)=>x-y),floor=sorted[Math.floor(n*.2)]||0,th=Math.max(floor*2.5,mx*.06,.002);
+ let b=0,e=n-1;while(b<n&&r[b]<th)b++;while(e>b&&r[e]<th)e--;
+ b=Math.max(skip,b-8);e=Math.min(n-1,e+12);const o=a.slice(b*w,(e+1)*w);
+ let pk=0;for(const v of o)pk=Math.max(pk,Math.abs(v));const g=Math.min(.9/(pk||1),30),f=Math.round(sr*.01);
+ for(let i=0;i<o.length;i++){o[i]*=g;if(i<f)o[i]*=i/f;else if(i>o.length-f)o[i]*=(o.length-i)/f}return o}
 const reverse=a=>a.slice().reverse();
 
+/* ---------- ana düğme: dokun = başlat/bitir, basılı tut-bırak = bitir ---------- */
+let downAt=0;
+$('#main').addEventListener('pointerdown',e=>{e.preventDefault();downAt=performance.now();
+ if(st==='rec1'||st==='rec2'){stopRec();downAt=0;return}
+ if(st==='idle')startRec(1);else if(st==='listen')startRec(2);else if(st==='result'){stopPlay();S.orig=S.rev=S.att=S.attRev=null;newIdea();set('idle');downAt=0}});
+addEventListener('pointerup',()=>{if(downAt&&rec&&performance.now()-rec.t0>600&&performance.now()-downAt>600)stopRec();downAt=0});
+$('#main').addEventListener('contextmenu',e=>e.preventDefault());
+$('#main').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#main').dispatchEvent(new PointerEvent('pointerdown'))}});
+
 /* ---------- çalma ---------- */
-function stopPlay(){if(cur){const c=cur;cur=null;try{c.src.onended=null;c.src.stop()}catch(e){}c.done&&c.done(true)}$$('.playing').forEach(b=>b.classList.remove('playing'))}
-async function play(kind){
-  if(rec)return;await ensureAC();
-  if(cur&&cur.kind===kind){stopPlay();deck(null,null,LBL[step]);redraw();return}
-  stopPlay();
-  if(kind==='seq'){playBuf('orig',()=>setTimeout(()=>{if(!cur)playBuf('attRev',null,'seq')},450),'seq');return}
-  playBuf(kind)}
-const KIND={orig:['orig','fwd','ORİJİNAL','#3EE0B5'],rev:['rev','rev','TERSİ','#FF5A4E'],att:['att','rev','TAKLİT','#FFD23F'],attRev:['attRev','fwd','TAKLİDİN TERSİ','#FFD23F']};
-function playBuf(kind,next,btnKind){
-  const [k,dir,lab]=KIND[kind],buf=S[k];if(!buf)return;
-  const b=AC.createBuffer(1,buf.length,S.sr);b.getChannelData(0).set(buf);const src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);
-  const c={kind:btnKind||kind,src,k,t0:AC.currentTime+.02,dur:buf.length/S.sr};src.start(c.t0);cur=c;
-  $$(`[data-play="${btnKind||kind}"]`).forEach(e=>{if(!e.closest('[hidden]'))e.classList.add('playing')});
-  deck(dir,dir==='rev'?'◀◀ TERS':'▶ İLERİ',lab.charAt(0)+lab.slice(1).toLocaleLowerCase('tr'));
-  src.onended=()=>{if(cur!==c)return;cur=null;$$('.playing').forEach(e=>e.classList.remove('playing'));deck(null,null,LBL[step]);redraw();next&&next()};
-  (function loop(){if(cur!==c)return;redraw(c.k,Math.min(1,(AC.currentTime-c.t0)/c.dur));requestAnimationFrame(loop)})()}
+const KIND={orig:['fwd','▶ ORİJİNAL','#3EE0B5','ORİJİNAL'],rev:['rev','◀◀ TERSİ','#FF5A4E','TERSİ'],att:['rev','◀◀ TAKLİT','#FF5A4E','TAKLİT'],attRev:['fwd','▶ TAKLİDİN TERSİ','#FFD23F','TAKLİDİN TERSİ']};
+function stopPlay(){if(cur){const c=cur;cur=null;try{c.src.onended=null;c.src.stop()}catch(e){}}$$('.playing').forEach(b=>b.classList.remove('playing'));if(!rec)deck(null)}
+async function play(k){if(rec||busy||!S[k])return;await ensureAC();
+ if(cur&&cur.k===k){stopPlay();redraw();return}stopPlay();
+ const buf=S[k],b=AC.createBuffer(1,buf.length,S.sr);b.getChannelData(0).set(buf);const src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);
+ const c={k,src,t0:AC.currentTime+.03,dur:buf.length/S.sr};src.start(c.t0);cur=c;
+ $$(`[data-play="${k}"]`).forEach(e=>e.classList.add('playing'));deck(KIND[k][0],KIND[k][1]);
+ src.onended=()=>{if(cur!==c)return;cur=null;$$('.playing').forEach(e=>e.classList.remove('playing'));deck(null);redraw()};
+ (function loop(){if(cur!==c)return;redraw(k,Math.min(1,(AC.currentTime-c.t0)/c.dur));requestAnimationFrame(loop)})()}
+$$('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
+
+/* ---------- dalga ---------- */
 function redraw(k,p){
-  if(step==='2')drawWave('#w2',[{b:S.rev,c:'#FF5A4E',t:'TERSİ',p:k==='rev'?p:null}]);
-  else if(step==='3')drawWave('#w3',[{b:S.rev,c:'#FF5A4E',t:'TERSİ',p:k==='rev'?p:null}]);
-  else if(step==='4'){const L=[{b:S.orig,c:'#3EE0B5',t:'ORİJİNAL',p:k==='orig'?p:null},{b:S.attRev,c:'#FFD23F',t:'TAKLİDİN TERSİ',p:k==='attRev'?p:null}];if(k==='att')L[1]={b:S.att,c:'#FF5A4E',t:'TAKLİT',p};drawWave('#w4',L)}}
-
-/* ---------- dalga çizimi ---------- */
-function drawWave(sel,L,g0,W0,H0){
-  let g=g0,W=W0,H=H0;
-  if(!g){const cv=$(sel),r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.max(10,r.width*d|0);H=Math.max(10,r.height*d|0);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}g=cv.getContext('2d');g.clearRect(0,0,W,H)}
-  const sc=W/360;
-  if(!L.length||!L[0].b){g.fillStyle='#3A2F4A';g.fillRect(12*sc,H/2-1,W-24*sc,2);return}
-  const rh=H/L.length;
-  L.forEach((o,i)=>{const y0=i*rh,mid=y0+rh/2+5*sc,amp=rh*.36,bars=Math.round(70*Math.min(1.6,W/(360*sc))),bw=(W-24*sc)/bars,len=o.full||o.b.length,per=len/bars;
-    for(let j=0;j<bars;j++){const s=j*per|0,e=Math.min(o.b.length,(j+1)*per|0);let m=0;for(let q=s;q<e;q+=4)m=Math.max(m,Math.abs(o.b[q]));
-      const h=Math.max(2*sc,m*amp*2);g.fillStyle=o.p!=null&&j/bars<=o.p?'#F7EFE6':o.c;g.globalAlpha=o.p!=null&&j/bars>o.p?.55:1;
-      const x=12*sc+j*bw;g.beginPath();g.roundRect?g.roundRect(x,mid-h/2,Math.max(1,bw*.62),h,2*sc):g.rect(x,mid-h/2,Math.max(1,bw*.62),h);g.fill()}
-    g.globalAlpha=1;g.font=`700 ${10*sc}px "JetBrains Mono",monospace`;g.fillStyle=o.c;g.fillText(o.t,12*sc,y0+13*sc)})}
-
-/* ---------- sonuç ---------- */
-const MSG=[[90,'Ters dil ustası! 🏆'],[75,'Vay! Neredeyse aynısı 🤯'],[55,'Fena değil, kulağın iyi 👂'],[35,'Yaklaşıyorsun! 💪'],[0,'Bambaşka bir dil oldu 😂']];
-function showResult(){
-  judged=false;$('#judge').classList.remove('done');
-  const r=window.DSP?DSP.similarity(S.orig,S.attRev,S.sr):{score:0};scoreVal=r.score;
-  $('#meter').style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>$('#meter').style.width=scoreVal+'%'));
-  const t0=performance.now();(function cnt(){const p=Math.min(1,(performance.now()-t0)/1100);$('#scoreN').innerHTML=Math.round(scoreVal*(1-Math.pow(1-p,3)))+'<i>%</i>';if(p<1)requestAnimationFrame(cnt)})();
-  $('#scoreM').textContent=MSG.find(m=>scoreVal>=m[0])[1];
-  ST.b=Math.max(ST.b,scoreVal);save();stats();
-  const rv=$('#reveal');
-  if(mode==='duo'){rv.hidden=false;rv.innerHTML=S.phrase?'Önce tahminini söyle, sonra <button class="sm" id="show" style="display:inline-flex;margin-top:8px">👀 Ne söylendiğini göster</button>':'Söylenen şeyi 1. oyuncuya sor ve kontrol edin! 👀';
-    $('#jq').textContent='Taklit eden doğru söyledi mi?';$$('[data-j]')[0].textContent='✅ Doğru söyledi';$$('[data-j]')[1].textContent='❌ Olmadı'}
-  else{rv.hidden=!S.phrase;rv.innerHTML=S.phrase?`Söylemeye çalıştığın: <b>“${esc(S.phrase)}”</b>`:'';$('#jq').textContent='Kulağın ne diyor, doğru söyledin mi?';$$('[data-j]')[0].textContent='✅ Doğru söyledim';$$('[data-j]')[1].textContent='❌ Olmadı'}
-  setTimeout(()=>redraw(),30)}
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function stats(){$('#stR').textContent=ST.r;$('#stO').textContent=ST.o;$('#stS').textContent=ST.s;$('#stB').textContent=ST.b}
-function judge(ok){if(judged)return;judged=true;ST.r++;if(ok){ST.o++;ST.s++}else ST.s=0;save();stats();
-  $('#judge').classList.add('done');$('#verdict').textContent=ok?(ST.s>=3?`🔥 ${ST.s} doğru üst üste!`:'🎉 Harika, doğru!'):'😅 Bir daha dene, olacak!';
-  if(ok)confetti()}
-function confetti(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';document.body.appendChild(c);
-  const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext('2d'),P=Array.from({length:90},()=>({x:W/2,y:H*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,r:Math.random()*6+3,c:['#FF5A4E','#FFD23F','#3EE0B5','#F7EFE6'][Math.random()*4|0],a:Math.random()*6}));
-  let f=0;(function L(){g.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()});if(++f<110)requestAnimationFrame(L);else c.remove()})()}
+ const L=st==='result'?[{b:S.orig,c:'#3EE0B5',t:'ORİJİNAL',p:k==='orig'?p:null},k==='att'?{b:S.att,c:'#FF5A4E',t:'TAKLİT',p}:{b:S.attRev,c:'#FFD23F',t:'TAKLİDİN TERSİ',p:k==='attRev'?p:null}]
+  :st==='listen'?[{b:S.rev,c:'#FF5A4E',t:'TERSİ',p:k==='rev'?p:null}]:[];drawWave(L)}
+function drawWave(L){const cv=$('#wave'),r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.max(10,r.width*d|0),H=Math.max(10,r.height*d|0);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext('2d'),sc=W/360;g.clearRect(0,0,W,H);
+ if(!L.length||!L[0].b){g.fillStyle='#3A2F4A';g.fillRect(12*sc,H/2-1,W-24*sc,2);return}
+ const rh=H/L.length;
+ L.forEach((o,i)=>{if(!o.b)return;const y0=i*rh,mid=y0+rh/2+5*sc,amp=rh*.36,bars=70,bw=(W-24*sc)/bars,len=Math.max(o.full||0,o.b.length),per=len/bars;
+  for(let j=0;j<bars;j++){const s=j*per|0,e=Math.min(o.b.length,(j+1)*per|0);let m=0;for(let q=s;q<e;q+=4)m=Math.max(m,Math.abs(o.b[q]));
+   const h=Math.max(2*sc,Math.min(1,m*(o.full?3:1))*amp*2);g.fillStyle=o.p!=null&&j/bars<=o.p?'#F7EFE6':o.c;g.globalAlpha=o.p!=null&&j/bars>o.p?.55:1;
+   g.fillRect(12*sc+j*bw,mid-h/2,Math.max(1,bw*.62),h)}
+  g.globalAlpha=1;g.font=`700 ${10*sc}px "JetBrains Mono",monospace`;g.fillStyle=o.c;g.fillText(o.t,12*sc,y0+13*sc)})}
 
 /* ---------- paylaşım videosu (9:16) ---------- */
 async function makeVideo(){
-  await ensureAC();stopPlay();
-  const W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),dest=AC.createMediaStreamDestination();
-  const who=mode==='duo'?['1. OYUNCU SÖYLEDİ','ARKADAŞI TAKLİT ETTİ']:['SÖYLEDİM','TAKLİT ETTİM'];
-  const segs=[[S.orig,'ORİJİNAL',who[0],'#3EE0B5',1],[S.rev,'TERSİ','ters çalınınca…','#FF5A4E',-1],[S.att,'TAKLİT',who[1],'#FFD23F',1],[S.attRev,'TAKLİDİN TERSİ','ve ortaya çıkan…','#FFD23F',-1]];
-  let t=AC.currentTime+.9;const sch=segs.map(s=>{const b=AC.createBuffer(1,s[0].length,S.sr);b.getChannelData(0).set(s[0]);const src=AC.createBufferSource();src.buffer=b;src.connect(dest);src.start(t);const o={t0:t,dur:s[0].length/S.sr,s};t+=o.dur+.7;return o});
-  const end=t+2.4,vs=cv.captureStream(30);dest.stream.getAudioTracks().forEach(tr=>vs.addTrack(tr));
-  const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
-  const mr=new MediaRecorder(vs,mime?{mimeType:mime,videoBitsPerSecond:3e6}:{}),parts=[];mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
-  const reel=(x,y,r,a)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#5A3A30';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='#F3E6D3';g.beginPath();g.arc(0,0,r*.65,0,7);g.fill();g.fillStyle='#1B1424';for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.fillRect(-r*.09,r*.2,r*.18,r*.32)}g.beginPath();g.arc(0,0,r*.15,0,7);g.fill();g.restore()};
-  let ang=0,last=AC.currentTime;
-  const frame=()=>{const now=AC.currentTime,dt=now-last;last=now;const cs=sch.find(o=>now>=o.t0&&now<o.t0+o.dur),done=now>=sch[3].t0+sch[3].dur;
-    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2B1631');gr.addColorStop(1,'#17121F');g.fillStyle=gr;g.fillRect(0,0,W,H);
-    g.textAlign='center';g.fillStyle='#F7EFE6';g.font='900 64px Rubik';g.fillText('Tersten Söyle',W/2,140);g.fillStyle='#A99BB8';g.font='700 24px "JetBrains Mono"';g.fillText('SESİNİ TERS ÇAL · TAKLİT ET',W/2,186);
-    // kaset
-    g.fillStyle='#2E2440';g.beginPath();g.roundRect(70,240,580,360,30);g.fill();g.fillStyle='#F3E6D3';g.beginPath();g.roundRect(100,268,520,300,18);g.fill();g.fillStyle='#FF5A4E';g.fillRect(100,318,520,14);g.fillStyle='#FFD23F';g.fillRect(100,340,520,14);
-    g.fillStyle='#2A1F33';g.font='900 40px Rubik';g.fillText(cs?cs.s[1]:done?'SONUÇ':'HAZIR',W/2,410);
-    g.fillStyle='#1B1424';g.beginPath();g.roundRect(170,440,380,110,55);g.fill();
-    if(cs)ang+=dt*(cs.s[4]>0?4:-7);reel(250,495,46,ang);reel(470,495,46,ang);
-    // segment listesi
-    segs.forEach((s,i)=>{const o=sch[i],y=700+i*96,act=cs===o,past=now>=o.t0+o.dur;g.globalAlpha=act?1:past?.75:.35;g.fillStyle=act?s[3]:'#221A2E';g.beginPath();g.roundRect(70,y-52,580,80,20);g.fill();
-      g.fillStyle=act?'#17121F':s[3];g.textAlign='left';g.font='700 22px "JetBrains Mono"';g.fillText((i+1)+' · '+s[1],100,y-14);g.font='500 22px Rubik';g.fillStyle=act?'#17121F':'#F7EFE6';g.fillText(s[2],100,y+14);
-      if(act){const p=(now-o.t0)/o.dur,bx=400,bw=220,n=36;for(let j=0;j<n;j++){const a=s[0],q=Math.floor(j/n*a.length);let m=0;for(let k=q;k<q+a.length/n;k+=8)m=Math.max(m,Math.abs(a[k]||0));const h=Math.max(4,m*58);g.fillStyle=j/n<=p?'#17121F':'rgba(23,18,31,.35)';g.fillRect(bx+j*(bw/n),y-12-h/2,bw/n*.6,h)}}
-      g.globalAlpha=1;g.textAlign='center'});
-    if(done){g.fillStyle='rgba(23,18,31,.85)';g.fillRect(0,610,W,420);g.fillStyle='#A99BB8';g.font='700 26px "JetBrains Mono"';g.fillText('SES BENZERLİĞİ',W/2,700);g.fillStyle='#FFD23F';g.font='900 170px Rubik';g.fillText(scoreVal+'%',W/2,860);
-      g.fillStyle='#F7EFE6';g.font='700 34px Rubik';g.fillText(MSG.find(m=>scoreVal>=m[0])[1].replace(/\s\S+$/,''),W/2,930);if(S.phrase&&mode==='solo'){g.fillStyle='#3EE0B5';g.font='500 28px Rubik';g.fillText('“'+S.phrase+'”',W/2,985)}}
-    g.fillStyle='#FFD23F';g.font='700 30px Rubik';g.fillText('Sen de dene 👇',W/2,1150);g.fillStyle='#F7EFE6';g.font='700 26px "JetBrains Mono"';g.fillText('tassamet47.github.io/tersten-soyle',W/2,1196)};
-  return new Promise(res=>{mr.onstop=()=>{vs.getTracks().forEach(t=>t.stop());res(new Blob(parts,{type:(mime||'video/webm').split(';')[0]}))};mr.start(250);deck('fwd','VİDEO','Video hazırlanıyor…');
-    (function L(){frame();if(AC.currentTime<end)requestAnimationFrame(L);else{mr.stop();deck(null,null,LBL[step])}})()})}
-function shareVideo(){
-  const txt=mode==='duo'?`Tersten Söyle'de arkadaşım ters sesi taklit etti: %${scoreVal} benzerlik 😂 Sen de dene!`:`Sesimi ters çevirip taklit ettim: %${scoreVal} benzerlik 😂 Sen de dene!`;
-  if(window.HG1X&&HG1X.share&&window.MediaRecorder)HG1X.share({heading:'Videonu paylaş',title:'Tersten Söyle',text:txt,url:'https://tassamet47.github.io/tersten-soyle/',file:makeVideo,filename:'tersten-soyle.'+(MediaRecorder.isTypeSupported('video/mp4')?'mp4':'webm')});
-  else if(navigator.share)navigator.share({title:'Tersten Söyle',text:txt,url:'https://tassamet47.github.io/tersten-soyle/'}).catch(()=>{});
-  else toast('Bu tarayıcı paylaşımı desteklemiyor.')}
+ await ensureAC();stopPlay();
+ const W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),dest=AC.createMediaStreamDestination();
+ const segs=[[S.orig,'ORİJİNAL','Söylenen','#3EE0B5',1],[S.rev,'TERSİ','Ters çalınınca…','#FF5A4E',-1],[S.att,'TAKLİT','Tersini taklit etti','#FFD23F',1],[S.attRev,'TAKLİDİN TERSİ','Ve ortaya çıkan…','#FFD23F',-1]];
+ let t=AC.currentTime+.9;const sch=segs.map(s=>{const b=AC.createBuffer(1,s[0].length,S.sr);b.getChannelData(0).set(s[0]);const src=AC.createBufferSource();src.buffer=b;src.connect(dest);src.start(t);const o={t0:t,dur:s[0].length/S.sr};t+=o.dur+.7;return o});
+ const end=t+2.2,vs=cv.captureStream(30);dest.stream.getAudioTracks().forEach(tr=>vs.addTrack(tr));
+ const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+ const mr=new MediaRecorder(vs,mime?{mimeType:mime,videoBitsPerSecond:3e6}:{}),parts=[];mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+ const reel=(x,y,r,a)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#5A3A30';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='#F3E6D3';g.beginPath();g.arc(0,0,r*.65,0,7);g.fill();g.fillStyle='#1B1424';for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.fillRect(-r*.09,r*.2,r*.18,r*.32)}g.beginPath();g.arc(0,0,r*.15,0,7);g.fill();g.restore()};
+ let ang=0,last=AC.currentTime;
+ const frame=()=>{const now=AC.currentTime,dt=now-last;last=now;const ci=sch.findIndex(o=>now>=o.t0&&now<o.t0+o.dur),done=now>=sch[3].t0+sch[3].dur;
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2B1631');gr.addColorStop(1,'#17121F');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.textAlign='center';g.fillStyle='#F7EFE6';g.font='900 64px Rubik';g.fillText('Tersten Söyle',W/2,140);g.fillStyle='#A99BB8';g.font='700 24px "JetBrains Mono"';g.fillText('SESİNİ TERS ÇAL · TAKLİT ET',W/2,186);
+  g.fillStyle='#2E2440';rr(70,240,580,360,30);g.fillStyle='#F3E6D3';rr(100,268,520,300,18);g.fillStyle='#FF5A4E';g.fillRect(100,318,520,14);g.fillStyle='#FFD23F';g.fillRect(100,340,520,14);
+  g.fillStyle='#2A1F33';g.font='900 40px Rubik';g.fillText(ci>=0?segs[ci][1]:done?'BENZİYOR MU?':'HAZIR',W/2,410);
+  g.fillStyle='#1B1424';rr(170,440,380,110,55);if(ci>=0)ang+=dt*(segs[ci][4]>0?4:-7);reel(250,495,46,ang);reel(470,495,46,ang);
+  segs.forEach((s,i)=>{const o=sch[i],y=700+i*96,act=ci===i,past=now>=o.t0+o.dur;g.globalAlpha=act?1:past?.75:.35;g.fillStyle=act?s[3]:'#221A2E';rr(70,y-52,580,80,20);
+   g.textAlign='left';g.fillStyle=act?'#17121F':s[3];g.font='700 22px "JetBrains Mono"';g.fillText((i+1)+' · '+s[1],100,y-14);g.font='500 22px Rubik';g.fillStyle=act?'#17121F':'#F7EFE6';g.fillText(s[2],100,y+14);
+   if(act){const p=(now-o.t0)/o.dur,a=s[0],n=36;for(let j=0;j<n;j++){const q=Math.floor(j/n*a.length);let m=0;for(let k=q;k<q+a.length/n;k+=8)m=Math.max(m,Math.abs(a[k]||0));const h=Math.max(4,m*58);g.fillStyle=j/n<=p?'#17121F':'rgba(23,18,31,.35)';g.fillRect(400+j*(220/n),y-12-h/2,220/n*.6,h)}}
+   g.globalAlpha=1;g.textAlign='center'});
+  g.fillStyle='#FFD23F';g.font='700 30px Rubik';g.fillText('Sen de dene 👇',W/2,1150);g.fillStyle='#F7EFE6';g.font='700 26px "JetBrains Mono"';g.fillText('tassamet47.github.io/tersten-soyle',W/2,1196)};
+ return new Promise(res=>{mr.onstop=()=>{vs.getTracks().forEach(t=>t.stop());res(new Blob(parts,{type:(mime||'video/webm').split(';')[0]}))};mr.start(250);deck('fwd','● VİDEO');
+  (function L(){frame();if(AC.currentTime<end)requestAnimationFrame(L);else{mr.stop();deck(null)}})()})}
+$('#vid').onclick=()=>{const txt='Sesimi ters çevirip taklit ettik, sonuca bak 😂 Sen de dene!',url='https://tassamet47.github.io/tersten-soyle/';
+ if(window.HG1X&&HG1X.share&&window.MediaRecorder)HG1X.share({heading:'Videonu paylaş',title:'Tersten Söyle',text:txt,url,file:makeVideo,filename:'tersten-soyle.'+(MediaRecorder.isTypeSupported('video/mp4')?'mp4':'webm')});
+ else if(navigator.share)navigator.share({title:'Tersten Söyle',text:txt,url}).catch(()=>{});else toast('Bu tarayıcı paylaşımı desteklemiyor.')};
 
-/* ---------- olaylar ---------- */
-$$('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-$('#rec1').onclick=()=>rec?stopRec():startRec(1);
-$('#rec2').onclick=()=>rec?stopRec():startRec(2);
-$('#handGo').onclick=()=>go(2);
-$('#toS3').onclick=()=>go(3);
-$('#redo1').onclick=()=>go(1);
-$('#retry').onclick=()=>go(3);
-$('#again').onclick=()=>{$('#phrase').value='';chips();go(1)};
-$('#vid').onclick=shareVideo;
-$$('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
-$$('[data-j]').forEach(b=>b.onclick=()=>judge(b.dataset.j==='1'));
-document.addEventListener('click',e=>{if(e.target.id==='show'){$('#reveal').innerHTML=`Söylenen: <b>“${esc(S.phrase)}”</b>`}});
-function chips(){const p=PHRASES.slice().sort(()=>Math.random()-.5).slice(0,5);$('#chips').innerHTML=p.map(x=>`<button type="button">${x}</button>`).join('')}
-$('#chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#phrase').value=e.target.textContent;if(mode==='duo')$('#phrase').type='password'}};
-$('#dice').onclick=()=>{$('#phrase').value=PHRASES[Math.random()*PHRASES.length|0];$('#phrase').animate([{transform:'scale(1.04)'},{transform:'none'}],200)};
-$('#phrase').onfocus=()=>{$('#phrase').type='text'};$('#phrase').onblur=()=>{if(mode==='duo'&&$('#phrase').value)$('#phrase').type='password'};
-addEventListener('resize',()=>{if(step==='1')drawWave('#w1',[]);else redraw()});
+/* ---------- diğer ---------- */
+function newIdea(){$('#dice').textContent='🎲 '+IDEAS[Math.random()*IDEAS.length|0]}
+$('#dice').onclick=newIdea;
+$('#redo').onclick=()=>{stopPlay();S.orig=S.rev=null;set('idle')};
+$('#retry').onclick=()=>{stopPlay();S.att=S.attRev=null;set('listen');play('rev')};
+addEventListener('resize',()=>redraw());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec)stopRec();stopPlay()}});
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)setTimeout(()=>toast('Bu tarayıcı mikrofonu desteklemiyor. Chrome ya da Safari ile aç.'),800);
-chips();stats();go(1);
+newIdea();set('idle');
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
-window.__ts={S,go,DSP:window.DSP,setMode,showResult};
+window.__ts={S,get st(){return st}};
 </script>
 <script>/* Ziyaret sayacı: Her Gün 1 Proje ana sayfasındaki "En çok ziyaret edilenler" için. Cihaz başına günde 1 kez sayılır. */(function(){try{var k='tersten-soyle',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
 <!-- HG1X:start — ortak blok: ana site kartı, parlayan destek butonları, telefona kur, paylaşım paneli (tüm sitelerde aynı) -->
