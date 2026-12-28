@@ -1,4 +1,4 @@
-const CACHE='tersten-soyle-v6';
+const CACHE='tersten-soyle-v7';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tersten-soyle-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
