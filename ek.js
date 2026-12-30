@@ -1,5 +1,5 @@
 // Tersten Söyle: günlük görevler, başarımlar, bilgi kartı albümü, istatistik, kayıt taşıma, erişilebilirlik. Site 'il' olayı gönderir, burası sayar.
-import * as I from './ilerleme.js?v=1';
+import * as I from './ilerleme.js?v=2';
 let birik = 0;
 addEventListener('il', e => { const d = e.detail; for (const k in d) if (k === '_bit') { birik += d[k]; if (birik >= .99) { birik = 0; var bit = 1; } } else k[0] === '_' ? I.enc(k.slice(1), d[k]) : I.say(k, d[k]); if (bit) I.oyna(0); });
 I.kur({ ad: 'tersten-soyle', sade: 1, kayit: [], font: "Rubik,system-ui,sans-serif", renk: {"z": "#221A2E", "k": "#2f2540", "dk": "#46395c", "y": "#F7EFE6", "s": "#bfb2cc", "v": "#FFD23F", "vy": "#17121F", "yr": "#FFD23F"}, para: { ad: '', ver() { } }, adi: { gorev: 'Görevler', hediye: 'Günün kartı' },
