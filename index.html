@@ -143,7 +143,7 @@ footer a{color:var(--ye)}
       <li>Taklidin de tersine döner. İyi taklit ettiysen ilk söylenen şey ortaya çıkar!</li>
     </ol>
     <p style="margin-top:8px">Arkadaşlarınla oynayın: biri kaydetsin, diğeri orijinali duymadan tersini taklit etsin.</p>
-    <p style="margin-top:8px">Sesin hiçbir yere gönderilmez, her şey telefonunda kalır.</p>
+    <p style="margin-top:8px">Tek başına oynarken sesin hiçbir yere gönderilmez, her şey telefonunda kalır. Arkadaşlarınla oda kurarsan kayıtların yalnız odadakilerin cihazına gider, saklanmaz.</p>
   </details>
 
   <footer>
@@ -196,8 +196,8 @@ async function startRec(which){
  if(AC._wk===1){node=new AudioWorkletNode(AC,'cap');node.port.onmessage=e=>onData(e.data)}
  else{node=AC.createScriptProcessor(4096,1,1);node.onaudioprocess=e=>onData(new Float32Array(e.inputBuffer.getChannelData(0)))}
  src.connect(node);node.connect(mute);mute.connect(AC.destination);r.node=node;rec=r;r.t0=performance.now();
- busy=false;set(which===1?'rec1':'rec2');deck('recg','● KAYIT');if(navigator.vibrate)navigator.vibrate(25);
- (function loop(){if(rec!==r)return;const sec=r.n/AC.sampleRate;$('#mhint').textContent=sec.toFixed(1)+' sn';$('#main').style.setProperty('--p',sec/MAXS*100);
+ busy=false;if(which===3)__ts.basla();else{set(which===1?'rec1':'rec2');deck('recg','● KAYIT')}if(navigator.vibrate)navigator.vibrate(25);
+ (function loop(){if(rec!==r)return;const sec=r.n/AC.sampleRate;if(which===3){__ts.canli(sec);return requestAnimationFrame(loop)}$('#mhint').textContent=sec.toFixed(1)+' sn';$('#main').style.setProperty('--p',sec/MAXS*100);
   drawWave([{b:r.live.subarray(0,Math.min(r.n,r.live.length)),c:'#3EE0B5',t:'KAYIT',full:r.live.length/2.5}]);requestAnimationFrame(loop)})()}
 function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function stopRec(){if(!rec)return;const r=rec;rec=null;
@@ -205,6 +205,7 @@ function stopRec(){if(!rec)return;const r=rec;rec=null;
  release();
  let len=0;r.chunks.forEach(c=>len+=c.length);const a=new Float32Array(len);let o=0;r.chunks.forEach(c=>{a.set(c,o);o+=c.length});
  const t=trim(a,AC.sampleRate);
+ if(r.which===3){$('#main').classList.remove('wait');if(t.length<AC.sampleRate*.2){toast('Sesini duyamadım 🤔 Biraz daha yüksek sesle, yakından dene.');__ts.kayit(null)}else __ts.kayit(t,AC.sampleRate);return}
  if(t.length<AC.sampleRate*.2){set(r.which===1?'idle':'listen');toast('Sesini duyamadım 🤔 Biraz daha yüksek sesle, yakından dene.');return}
  S.sr=AC.sampleRate;
  if(r.which===1){S.orig=t;S.rev=reverse(t);S.att=S.attRev=null;set('listen');setTimeout(()=>{if(st==='listen')play('rev')},250)}
@@ -295,6 +296,8 @@ newIdea();set('idle');
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 window.__ts={S,get st(){return st}};
 </script>
+<script src="oda.js?v=2"></script>
+<script src="coop.js?v=1"></script>
 <script>/* Ziyaret sayacı: Her Gün 1 Proje ana sayfasındaki "En çok ziyaret edilenler" için. Cihaz başına günde 1 kez sayılır. */(function(){try{var k='tersten-soyle',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
 <!-- HAK:start (tools/seo.mjs üretir) -->
 <section id="hg1-hak" data-ad="Tersten Söyle" hidden style="display:none"><h2>Tersten Söyle hakkında</h2><div><p>Tersten Söyle'de sesini kaydedersin, kayıt ters çevrilip çalar. O garip sesi taklit edersin; taklidin de ters çevrildiğinde ilk söylediğin cümle çıkıyorsa kazandın.</p><p>Yalnızca sesi ters çevirip dinlemek için de kullanabilirsin. Arkadaş grubunda biri gizlice kaydeder, diğeri tersini taklit eder. Kayıt cihazında kalır, bir yere gönderilmez.</p><p>Her gün yenilenen küçük görevler, başarımlar ve bilgi kartlarından oluşan bir albüm var. İstersen hiç açmazsın, sitenin geri kalanı aynı kalır.</p><h3>Benzer ücretsiz oyunlar</h3><ul><li><a href="https://tassamet47.github.io/tikir-tikir/">Tıkır Tıkır: marble run</a></li><li><a href="https://tassamet47.github.io/seken-nota/">Seken Nota: müzik yapma oyunu</a></li><li><a href="https://tassamet47.github.io/slime-atolyesi/">Slime Atölyesi: slime oyunu</a></li><li><a href="https://tassamet47.github.io/tek-cizgi-kelime/">Tek Çizgi Kelime: el kaldırmadan çizme oyunu</a></li><li><a href="https://tassamet47.github.io/zaman-algisi-oyunu/">Zaman Algısı Oyunu: 10 saniye durdurma oyunu</a></li><li><a href="https://tassamet47.github.io/sarmasik/">Sarmaşık: hayatta kalma oyunu</a></li></ul></div></section>
